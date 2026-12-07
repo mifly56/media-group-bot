@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import sys
 from pathlib import Path
 from typing import Any
@@ -120,7 +120,7 @@ async def case_clear_deletes_trace() -> None:
     assert api.calls[0][0] == "deleteMessages", api.calls
     assert api.calls[0][1]["message_ids"] == [11, 12, 13]
     assert api.calls[1][0] == "sendMessage"
-    assert "已清理本轮 3 条" in api.calls[1][1]["text"]
+    assert "已清理 3 条" in api.calls[1][1]["text"]
     assert store.get(100).trace == []
 
 
@@ -142,7 +142,8 @@ async def case_purge_direct() -> None:
     await plugin.on_purge(api, store, {"chat": {"id": 7}, "message_id": 13, "text": "/clear all"})  # type: ignore[arg-type]
     assert [m for m, _ in api.calls] == ["deleteMessages", "sendMessage"], api.calls
     assert api.calls[0][1]["message_ids"] == list(range(1, 14))
-    assert "已请求清空消息 id 1 到 13" in api.calls[1][1]["text"]
+    text = api.calls[1][1]["text"]
+    assert text == "已清理 2 条", text
     assert store.get(7).trace == []
 
 

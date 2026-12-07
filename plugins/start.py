@@ -106,7 +106,7 @@ async def on_clear(api: TelegramBotAPI, store: SessionStore, msg: dict[str, Any]
     await delete_many(api, chat_id, ids)
     session.reset(keep_trace=False)
     logger.info(f"会话 {chat_id} 清理 {len(ids)} 条 id={ids}")
-    await say(api, store, chat_id, f"已清理本轮 {len(ids)} 条", MENU_KEYBOARD)
+    await say(api, store, chat_id, f"已清理 {len(ids)} 条", MENU_KEYBOARD)
 
 
 async def on_purge(api: TelegramBotAPI, store: SessionStore, msg: dict[str, Any]) -> None:
@@ -117,14 +117,7 @@ async def on_purge(api: TelegramBotAPI, store: SessionStore, msg: dict[str, Any]
     await delete_many(api, chat_id, range(1, max_id + 1))
     session.reset(keep_trace=False)
     logger.info(f"会话 {chat_id} 全量清理, 请求 id 1..{max_id}, 已知 {len(known)} 条")
-    await say(
-        api,
-        store,
-        chat_id,
-        f"已请求清空消息 id 1 到 {max_id}\n"
-        "只有 48 小时内、双方可见的消息会被真正删掉, 其余由 Telegram 忽略",
-        MENU_KEYBOARD,
-    )
+    await say(api, store, chat_id, f"已清理 {len(known)} 条", MENU_KEYBOARD)
 
 
 async def delete_many(

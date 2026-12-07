@@ -6,6 +6,7 @@ from typing import Any
 
 from core.api import TelegramAPIError, TelegramBotAPI
 from core.config import bs
+from core.lock import take_over
 from core.store import SessionStore
 from log import logger, setup_logging
 from plugins import start as plugin
@@ -165,6 +166,10 @@ async def amain() -> None:
             print(f"hook   -> {wh}")
             print(f"base   -> {bs.tg_api_base}")
         return
+
+    killed = take_over()
+    if killed:
+        logger.info(f"结束旧实例 pid={killed}")
 
     try:
         await bot.run()
